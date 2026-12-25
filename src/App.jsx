@@ -1,12 +1,61 @@
-import React from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Navbar from './components/Navbar'
+import Stack from './components/Stack'
 import Hero from './sections/Hero'
+import FeaturedWork from './sections/FeaturedWork'
+import Journey from './sections/Journey'
+import About from './sections/About'
+import Fitness from './sections/Fitness'
+import Photography from './sections/Photography'
+import Certificates from './sections/Certificates'
+import Footer from './components/Footer'
+import { homeSection } from './homeRoute'
 
-const App = () => {
+export default function App() {
+  const [paused, setPaused] = useState(null)
+  const camera = useRef(null)
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    function sync() { setPaused(media.matches) }
+    // On client-rendered visits the fragment may precede its target.
+    const target = location.hash.slice(1) || homeSection(location.pathname)
+    if (target && target !== 'home' && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+      document.getElementById(target)?.scrollIntoView({ behavior: 'instant' })
+    }
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  useEffect(() => {
+    if (paused !== false) return
+    let cancelled = false
+    let stop
+    import('./motion').then(({ animatePage }) => {
+      if (!cancelled) stop = animatePage(camera.current)
+    }).catch(() => {
+      // Collapse the empty camera track if the animation bundle is offline.
+      if (!cancelled) setPaused(true)
+    })
+    return () => { cancelled = true; stop?.() }
+  }, [paused])
+
   return (
-    <div>
-      <Hero/>
+    <div className="page" data-motion={paused === null ? 'auto' : paused ? 'paused' : 'playing'} id="home">
+      <a className="skip" href="#work">Skip to projects</a>
+      <Navbar />
+      <main>
+        <Hero active={paused === false} />
+        <Stack paused={paused} toggle={() => setPaused(!paused)} />
+        <FeaturedWork />
+        <Journey />
+        <About />
+        <Photography cameraRef={camera} />
+        <Fitness />
+        <Certificates />
+      </main>
+      <Footer />
     </div>
   )
 }
-
-export default App

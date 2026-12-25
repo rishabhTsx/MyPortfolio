@@ -1,101 +1,56 @@
-import React from "react";
-import ProjectItem from "../components/ProjectItem";
-import { projects } from "../data/projects";
+import { projects } from '../data/projects'
+import { profile } from '../data/profile'
+import { Arrow, External, GitHub } from '../components/Icons'
 
-const FeaturedWork = () => {
+function Artwork({ project }) {
+  if (project.banner) {
+    const base = '/projects/' + project.banner
+    return (
+      <picture>
+        <source media="(max-width: 480px)" srcSet={base + '-640.webp'} />
+        <img loading="lazy" decoding="async" width="1280" height="720" alt={project.alt}
+          src={base + '-640.webp'} srcSet={base + '-640.webp 640w, ' + base + '-1280.webp 1280w'}
+          sizes="(max-width: 767px) min(89vw, 560px), (min-width: 1600px) 670px, 43vw" />
+      </picture>
+    )
+  }
+  return <img loading="lazy" decoding="async" src={'/images/' + project.image + '.webp'}
+    alt={project.alt} width="1365" height="597" />
+}
+
+function Project({ project }) {
   return (
-    <section
-      className="
-        bg-bg-primary
-        px-4
-        py-20
-        text-text-primary
-        sm:px-6
-        sm:py-24
-        md:px-8
-        md:py-32
-      "
-    >
-      <div className="mx-auto w-full max-w-7xl">
-
-        {/* Section Introduction */}
-        <div
-          className="
-            mb-24
-            flex
-            min-h-[55vh]
-            flex-col
-            items-center
-            justify-center
-            text-center
-            sm:mb-28
-            md:mb-32
-            md:min-h-[70vh]
-          "
-        >
-          <span
-            className="
-              mb-4
-              text-[10px]
-              font-medium
-              uppercase
-              tracking-[0.08em]
-              text-text-secondary
-              sm:text-xs
-            "
-          >
-            Selected Projects
-          </span>
-
-          <h2
-            className="
-              w-full
-              text-[clamp(3.5rem,16vw,9rem)]
-              font-bold
-              leading-[0.82]
-              tracking-tighter
-              sm:text-[clamp(4.5rem,13vw,9rem)]
-            "
-          >
-            FEATURED
-            <br />
-            WORK
-          </h2>
-
-          <p
-            className="
-              mt-6
-              text-[10px]
-              uppercase
-              tracking-[0.08em]
-              text-text-secondary
-              sm:mt-8
-              sm:text-xs
-            "
-          >
-            [ SCROLL TO EXPLORE ]
-          </p>
+    <article className="project" data-reveal="">
+      <a href={'/projects/' + project.slug} className={project.banner ? 'cover banner' : 'cover'} aria-label={project.name + ' case study'}>
+        <div className="artwork-depth"><Artwork project={project} /></div>
+      </a>
+      <div className="project-heading">
+        <h3><a href={'/projects/' + project.slug}>{project.name}</a></h3>
+        <div className="project-links">
+          {project.repo && <External href={profile.github + '/' + project.repo} aria-label={project.name + ' source on GitHub'} title="Source on GitHub"><GitHub /></External>}
+          <External href={project.live} aria-label={project.name + ' live demo'}>Live <Arrow /></External>
         </div>
-
-        {/* Projects */}
-        <div
-          className="
-            space-y-32
-            sm:space-y-40
-            md:space-y-72
-          "
-        >
-          {projects.map((project) => (
-            <ProjectItem
-              key={project.id}
-              project={project}
-            />
-          ))}
-        </div>
-
       </div>
-    </section>
-  );
-};
+      <p>{project.description}</p>
+      <ul>{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+    </article>
+  )
+}
 
-export default FeaturedWork;
+export default function FeaturedWork() {
+  return (
+    <section id="work" className="wrap chapter">
+      <p className="kicker mono" data-reveal="">01 / Projects</p>
+      <h2 data-reveal="">Selected work<span>.</span></h2>
+      <div className="projects">
+        {projects.slice(0, 4).map(project => <Project key={project.name} project={project} />)}
+      </div>
+      <details className="more">
+        <summary><span className="closed">Show {projects.length - 4} more projects</span><span className="open">Show fewer projects</span><i /></summary>
+        <div className="projects">
+          {projects.slice(4).map(project => <Project key={project.name} project={project} />)}
+        </div>
+      </details>
+    </section>
+  )
+}

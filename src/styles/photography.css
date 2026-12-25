@@ -1,0 +1,263 @@
+.photography {
+  color: var(--paper);
+  background: #13201e;
+  --accent: var(--mint);
+  overflow: clip;
+}
+.photography .chapter { padding-block: clamp(54px, 6vw, 96px) }
+/* Reserve the track before the browser follows a fragment. When scripting
+   is disabled or motion is paused, the gallery starts at the section edge. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-motion="auto"] .photography { --travel: 150svh }
+}
+[data-motion="playing"] .photography {
+  --travel: 150svh;
+}
+.photography { scroll-margin-top: calc(-1 * var(--travel, 0px)) }
+.capture {
+  --camera-width: min(82vw, 76svh, 600px);
+  height: var(--travel, 0px);
+  pointer-events: none;
+  visibility: hidden;
+}
+.capture.in-frame.decoded { visibility: visible }
+.capture:has(.camera) + .chapter { pointer-events: none }
+.snapshot {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: calc(var(--camera-width) * 410 / 600);
+  width: var(--camera-width);
+  aspect-ratio: 600 / 410;
+  z-index: 30;
+}
+.camera { width: 100%; aspect-ratio: 600 / 410; background-size: contain }
+.camera > div {
+  position: absolute;
+  width: 30%;
+  aspect-ratio: 1;
+  left: 53.83333%;
+  top: 54.87805%;
+  translate: -50% -50%;
+  background-size: contain;
+}
+.camera .lens { width: 46.66667%; rotate: var(--focus, 0deg) }
+.camera .iris { scale: var(--aperture, 1) }
+[data-motion="playing"] .camera { background-image: url('/camera/body.webp') }
+[data-motion="playing"] .camera .lens { background-image: url('/camera/lens.webp') }
+[data-motion="playing"] .camera .iris { background-image: url('/camera/iris.webp') }
+[data-motion="playing"] .camera .reflection { background-image: url('/camera/reflection.webp') }
+.snapshot i {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 1;
+  left: 78%;
+  top: 26%;
+  translate: -50% -50%;
+  opacity: var(--glow, 0);
+  background: radial-gradient(circle, white 7%, #ffffffb3 21%, transparent 70%);
+}
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  opacity: 0;
+  background: white;
+  /* Align the expanding circle with the flash bulb on the centered body. */
+  clip-path: circle(var(--radius, 0vmax) at calc(50% + var(--camera-width) * .28) calc(50% - var(--camera-width) * .164));
+}
+@media (min-width: 768px) {
+  .photo-intro { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 5% }
+  .photo-intro h2 { grid-column: 1; grid-row: 2 }
+  .photo-intro .kicker { align-self: end }
+  .photo-intro .photo-story { grid-area: 1 / 2 / 3 / 3; margin: 0 0 22px }
+  .photo-intro > div { grid-column: 2 }
+}
+.photo-story {
+  color: #c2cfcb;
+  margin: 22px 0 26px;
+  font-size: clamp(17px, 1.42vw, 22px);
+  line-height: 1.6;
+  letter-spacing: -.022em;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.photography .browse { background: var(--mint); color: #12261e; gap: 12px }
+.photography .browse:hover { background: var(--paper) }
+.photography .inline:hover { color: var(--mint) }
+/* The two wide images bookend the spread. Reserve each frame before loading. */
+.photo-grid {
+  --gutter: clamp(16px, 1.7vw, 28px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(30px, 3.4vw, 60px) var(--gutter);
+  margin-block: clamp(38px, 4.6vw, 72px);
+}
+.photo-grid a { display: grid; grid-template-rows: 1fr auto; cursor: zoom-in }
+.photo-grid .wide { grid-column: span 2 }
+.photo-window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #21322e;
+  border-radius: 9px;
+}
+.photo-grid a:not(.wide) .photo-window { aspect-ratio: 3 / 4; width: 100% }
+.photo-window img, .contact-sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale .7s var(--ease);
+}
+.photo-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: clamp(15px, 1.28vw, 20px);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.photo-label .mono, .album-link .mono { color: #a0b6af }
+.photo-label .arrow { color: var(--mint); width: 16px; margin-left: auto }
+.photography .album-link { display: flex; width: fit-content; margin: auto; gap: 12px }
+.album-link svg { color: var(--mint) }
+#photo-index { columns: 3 190px; margin-top: 32px; line-height: 2.3; text-decoration: underline }
+
+/* Top-layer dialog. Only the contact sheet scrolls while the viewer is open. */
+html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable }
+.photo-viewer {
+  --edge: clamp(20px, 4vw, 76px);
+  --pad: clamp(10px, 2.3dvh, 32px);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  border: 0;
+  background: #0e1715;
+  color: var(--paper);
+  overflow: hidden;
+}
+.photo-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+.photo-viewer::backdrop { background: #0e1715 }
+.viewer-bar, .viewer-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--pad) var(--edge);
+}
+.viewer-bar { justify-content: space-between }
+.viewer-bar h3, .viewer-footer p { display: flex; align-items: center; gap: 20px }
+.viewer-bar h3 { font-size: clamp(20px, 2vw, 32px) }
+.viewer-bar .mono, .viewer-bar .inline svg, .viewer-footer .mono { color: var(--mint) }
+.viewer-control {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #647671;
+  border-radius: 50%;
+  transition: background .22s, color .22s, transform .38s var(--ease);
+}
+.viewer-control:active { transform: scale(.92) }
+.viewer-stage {
+  margin-inline: var(--edge);
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.full-frame { position: relative; width: 100%; height: 100% }
+.full-frame img { position: absolute; width: 100%; height: 100%; object-fit: contain }
+.full-frame img + img { opacity: 0; transition: opacity .24s }
+.full-frame img.loaded { opacity: 1 }
+.viewer-footer p { font-size: clamp(17px, 1.45vw, 24px); font-weight: 650; letter-spacing: -.025em; margin-right: auto }
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px var(--edge) 40px;
+  scrollbar-color: #536d66 #0e1715;
+}
+.contact-sheet button {
+  width: 100%;
+  position: relative;
+  background: #1f302b;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.contact-sheet img {
+  /* An in-flow image gives every row a height, even before it has loaded. */
+  position: static;
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+.contact-sheet span {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  padding: 2px 5px;
+  color: white;
+  background: #0e1715c4;
+  border-radius: 3px;
+}
+@media (hover: hover) {
+  .photo-grid a:hover img, .contact-sheet button:hover img { scale: 1.055 }
+  .viewer-control:hover { background: var(--mint); color: var(--ink) }
+}
+@keyframes show-photo { from { opacity: .25; transform: scale(.982) } }
+@keyframes show-album { from { opacity: .4; transform: translateY(14px) } }
+[data-motion="playing"] .full-frame { animation: show-photo .4s var(--ease) }
+[data-motion="playing"] .contact-sheet { animation: show-album .5s var(--ease) }
+@supports (animation-timeline: view()) {
+  [data-motion="playing"] .contact-sheet button {
+    animation: show-album linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+@media (max-width: 960px) {
+  .photo-label { gap: 7px }
+  .photo-label .arrow { width: 14px }
+}
+@media (max-width: 767px) {
+  .photo-story { max-width: 100%; margin: 18px 0 30px }
+  .photography .browse { padding-inline: 18px; font-size: 14px; gap: 10px }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; margin-top: 46px }
+  .wide .photo-window { width: 100%; aspect-ratio: 4 / 3 }
+  .photo-label { margin-top: 9px; font-size: 14px }
+  .photo-label .mono { font-size: 10px }
+  .photo-viewer { --edge: 5vw }
+  .contact-sheet { gap: 7px; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .contact-sheet span { bottom: 5px; left: 5px; font-size: 10px }
+  .viewer-bar h3 { gap: 12px }
+  .viewer-footer p { align-items: start; flex-direction: column; gap: 3px; line-height: 1.2 }
+  .viewer-stage { margin-inline: 0 }
+}
+@media (max-width: 380px) {
+  .photo-label .mono { display: none }
+  .photo-label { font-size: 13px; gap: 4px }
+  .photography .browse { padding-inline: 14px }
+  .viewer-footer { gap: 7px }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .photo-viewer { --edge: 12px; --pad: 6px }
+  .photo-viewer:has(.viewer-stage) { grid-template-rows: minmax(0, 1fr) }
+  .photo-viewer:has(.viewer-stage) .viewer-bar, .viewer-footer {
+    position: absolute;
+    width: 100%;
+    z-index: 1;
+  }
+  .viewer-footer { bottom: 0 }
+  .viewer-stage { margin-inline: 70px }
+  .viewer-bar button, .viewer-footer p, .viewer-control { background: #0e1715da }
+  .viewer-bar .inline, .viewer-footer p { padding: 6px 12px; border-radius: 8px }
+  .viewer-footer p { font-size: 14px }
+}

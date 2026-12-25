@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local camera originals. Only publish the optimized gallery in public/.
+/photos/
+/media/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

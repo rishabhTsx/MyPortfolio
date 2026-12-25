@@ -1,107 +1,49 @@
-import React from "react";
-import { Link } from "react-router";
+import { profile } from '../data/profile'
+import { Arrow, External } from './Icons'
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-[#1C211C] px-5 py-10 text-bg-primary md:px-8 md:py-12">
-      <div className="mx-auto max-w-7xl">
-
-        <div className="mb-10">
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#8F9688]">
-            For enquiries, collaboration requests or job opportunities, don't
-            hesitate to reach out!
-          </p>
-
-          <h2
-            className="
-              mt-6
-              text-[clamp(5rem,12vw,11rem)]
-              font-bold
-              uppercase
-              leading-[0.75]
-              tracking-[-0.055em]
-            "
-          >
-            GET IN TOUCH
+    <footer id="contact" aria-labelledby="contact-title">
+      <canvas className="footer-trail" aria-hidden="true" />
+      <div className="wrap">
+        <div className="footer-main">
+          <h2 id="contact-title">
+            <span><span>Have a project</span></span>{' '}
+            <span><span>in mind?</span></span>{' '}
+            <span><span>Let’s talk<span className="period">.</span></span></span>
           </h2>
-        </div>
-
-
-        <div className="h-px w-full bg-[#3A4238]" />
-
-        
-        <div className="flex flex-col justify-between gap-8 py-10 md:flex-row md:items-center">
-          <Link
-            to={"mailto:trishabh2001@gmail.com"}
-            className="
-              text-[clamp(1.8rem,3.5vw,3.5rem)]
-              leading-none
-              tracking-[-0.035em]
-              transition-opacity
-              duration-300
-              hover:opacity-60
-            "
-          >
-            trishabh2001@gmail.com
-          </Link>
-
-          <Link
-            to={"tel:+919650727640"}
-            className="
-              text-[clamp(1.8rem,3.5vw,3.5rem)]
-              leading-none
-              tracking-[-0.035em]
-              text-[#8F9688]
-              transition-colors
-              duration-300
-              hover:text-bg-primary
-            "
-          >
-            +91 9650727640
-          </Link>
-        </div>
-
-
-        <div className="h-px w-full bg-[#3A4238]" />
-
-        
-        <div className="flex flex-col gap-8 py-7 md:grid md:grid-cols-3 md:items-center">
-
-          <p className="text-xs uppercase tracking-[0.06em] text-[#8F9688]">
-            © {new Date().getFullYear()} RISHABH TRIPATHI
-          </p>
-
-          
-          <div className="flex gap-6 text-xs font-medium uppercase tracking-[0.06em]">
-            <Link
-              to={"https://github.com/draxter1891"}
-              target="_blank"
-              className="transition-opacity duration-300 hover:opacity-60"
-            >
-              GitHub
-            </Link>
-
-            <Link
-              to={"https://linkedin.com/in/tripathi-rishabh"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-opacity duration-300 hover:opacity-60"
-            >
-              LinkedIn
-            </Link>
-            <Link
-              to={"https://drive.google.com/file/d/1h4aXtZNJFUP2t6RZVqs4JBTaTXyOElXb/view?usp=sharing"}
-              target="_blank"
-              className="transition-opacity duration-300 hover:opacity-60"
-            >
-              Resume
-            </Link>
+          <div className="contacts" data-reveal="">
+            <div>
+              <p className="availability mono">Contributing to open source</p>
+              <p>Looking for a full-stack developer? Tell me a little about your team and what you’re building.</p>
+            </div>
+            <a className="email-link" href={'mailto:' + profile.email}>{profile.email} <Arrow /></a>
           </div>
-
+        </div>
+        <div className="footer-bar">
+          <div className="footer-identity">
+            <a href="#home" className="footer-logo" aria-label="Rishabh Tripathi home">
+              <img src="/rt.svg" width="49" height="27" alt="" /> Rishabh Tripathi
+            </a>
+            <span className="mono">© {new Date().getFullYear()} Rishabh Tripathi</span>
+          </div>
+          <nav aria-label="Explore portfolio">
+            <a href="#work">Work</a>
+            <a href="#journey">Journey</a>
+            <a href="#about">About</a>
+            <a href="#photography">Photography</a>
+            <a href="#fitness">Fitness</a>
+            <a href="#certificates">Certificates</a>
+          </nav>
+          <div className="footer-links">
+            <External href={profile.github}>GitHub <Arrow /></External>
+            <External href={profile.linkedin}>LinkedIn <Arrow /></External>
+            <External href={profile.resume}>Résumé <Arrow /></External>
+            <a href={'tel:' + profile.phone.replaceAll(' ', '')}>{profile.phone} <Arrow /></a>
+          </div>
+          <a className="back-top" href="#home">Back to top <Arrow direction="up" /></a>
         </div>
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}

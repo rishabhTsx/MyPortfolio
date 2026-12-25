@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/:section(home|work|journey|about|photography|fitness|certificates|contact)", "destination": "/index.html" },
+    { "source": "/notes", "destination": "/notes.html" },
+    { "source": "/notes/:slug([a-z0-9-]+)", "destination": "/notes/:slug.html" },
+    { "source": "/projects/:slug([a-z0-9-]+)", "destination": "/projects/:slug.html" }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.rishabhtripathiportfolio.vercel.app" }],
+      "destination": "https://rishabhtripathiportfolio.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}

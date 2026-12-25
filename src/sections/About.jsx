@@ -1,34 +1,26 @@
-import React from "react";
+import { experiments, profile } from '../data/profile'
+import { Arrow, External } from '../components/Icons'
 
-const About = () => {
+export default function About() {
   return (
-    <section className="w-full min-h-screen bg-bg-primary px-5 py-24 text-text-primary md:px-8 md:py-32">
-      <div className="mx-auto max-w-7xl">
-
-        
-        <h2 className="text-[clamp(4.5rem,8vw,9rem)] font-bold leading-[0.8] tracking-[-0.045em]">
-          ABOUT
-        </h2>
-
-       
-        <div className="mt-24 md:mt-28">
-          <p className="max-w-300 text-[clamp(2rem,2.5vw,3rem)] font-normal leading-[1.08] tracking-[-0.035em]">
-            Hi, I'm Rishabh Tripathi - a Software Developer who loves building clean, adjustable web applications from the ground up, in actual application.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-10 md:mt-28 md:grid-cols-2 md:gap-16">
-          <p className="max-w-[55ch] text-xl leading-[1.4] tracking-[-0.02em] md:text-2xl">
-            Adjustable end-to-end applications are built employing the MERN stack, backed by strong cores in Java, DSA, and LLD, in many respects, and I emphasize on responsive interfaces, modular backend architecture, SOLID principles, and writing efficient, maintainable code, on the whole.
-          </p>
-
-          <p className="max-w-[55ch] text-xl leading-[1.4] tracking-[-0.02em] md:text-2xl">
-            Check out my projects below, or feel free to reach out! Until now, I'm looking for Software Developer or Full Stack roles where I can tackle real-world problems and build impactful products, broadly speaking.
-          </p>
-        </div>
+    <section id="about" className="wrap chapter split about">
+      <div data-reveal="">
+        <p className="kicker mono">03 / About me</p>
+        <h2>Beyond work<span>.</span></h2>
+        <div className="portrait"><img loading="lazy" src={profile.portrait} alt={profile.name} width="1024" height="1024" /></div>
+      </div>
+      <div className="bio">
+        <p data-reveal="">I’m Rishabh, a full-stack developer in Delhi, India. I build reusable React components in TypeScript and the REST APIs behind them with Node.js, Express and MongoDB.</p>
+        <p data-reveal="">I’ve worked on authentication, state management and payments. In my projects and <a href="/notes">technical notes</a>, I explore computer vision, animation and how to connect language models to tools. Away from the keyboard, I’m often behind a camera.</p>
+        {experiments.map(item => (
+          <details key={item.name} data-reveal="">
+            <summary>{item.name}<i /></summary>
+            <p>{item.text}</p>
+            <External className="inline" href={item.url}>{item.link} <Arrow /></External>
+          </details>
+        ))}
+        <External className="pill outline" href={profile.resume}>View résumé <Arrow /></External>
       </div>
     </section>
-  );
-};
-
-export default About;
+  )
+}

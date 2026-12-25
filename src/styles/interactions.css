@@ -1,0 +1,60 @@
+[data-motion="playing"] .stack-window {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+[data-motion="playing"] .stack-window.dragging { cursor: grabbing }
+.model:enabled canvas { cursor: inherit }
+.tracking, .tracking * { cursor: none !important }
+.pointer {
+  position: fixed;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.pointer svg { overflow: visible }
+.pointer-tip, .pointer-link {
+  transform-origin: center;
+  transition: transform .34s var(--ease), opacity .16s ease;
+}
+.pointer-link { opacity: 0; transform: scale(.15) rotate(-55deg) }
+.pointer.action .pointer-tip { opacity: 0; transform: scale(.25) rotate(-60deg) }
+.pointer.action .pointer-link { opacity: 1; transform: scale(1) rotate(0deg) }
+@media (min-width: 768px) and (max-width: 970px) {
+  .site-header .desktop-links { gap: 1.8vw }
+  .site-header .nav { grid-template-columns: auto 1fr auto; gap: 18px; font-size: 13px }
+  .site-header .desktop-links { justify-content: center }
+}
+
+@media (min-width: 768px) {
+  .fitness.chapter { padding-block: clamp(58px, 7.5svh, 100px) }
+  .fitness .more { margin-top: 36px }
+}
+/* Reserve the final width and expose just the total to screen readers. */
+.count { display: inline-grid; font-variant-numeric: tabular-nums }
+.count > span { grid-area: 1 / 1 }
+.count:has([aria-hidden]:not(:empty)) > :first-child { opacity: 0 }
+.records {
+  margin-top: clamp(32px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+}
+.records li { overflow: hidden; border-radius: 18px; background: var(--surface) }
+.records img { width: 100%; height: auto; background: #c1e9d7 }
+.records li > div { padding: clamp(18px, 2vw, 32px) }
+.records h3 { font-size: clamp(18px, 1.55vw, 25px); letter-spacing: -.032em }
+.records p { font: 600 clamp(40px, 4vw, 64px)/1 Space, sans-serif; letter-spacing: -.06em; margin-top: 14px }
+.records p > span:last-child { font-size: .44em; letter-spacing: -.025em; color: var(--accent-deep) }
+@media (max-width: 767px) {
+  .records { grid-template-columns: 1fr }
+  .records li > div { display: flex; gap: 10px; align-items: center; justify-content: space-between }
+  .records p { font-size: 34px; margin: 0; white-space: nowrap }
+  .fitness .more { margin-top: 30px }
+}
