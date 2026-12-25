@@ -29,7 +29,7 @@ export const notes = [
         'The smiling computer on my homepage is visible before the 3D code arrives. I render a still from the scene and ship it as a WebP with the same proportions as the canvas. The browser can reserve its space while the rest of the page loads.'],
       ['When to request the scene',
         'The application checks whether the hero is in view. Once it is, I schedule the scene setup during idle time and import the Three.js interaction code separately. The poster remains in place until the first render is ready.',
-        'On touch-first devices, on connections reporting 3G or slower, or with data saving enabled, a button lets visitors choose whether to download the model. Where supported, a worker builds and renders the scene so that scrolling stays responsive. Pausing motion brings back the still image.'],
+        'On a phone or a slow connection, the computer becomes interactive automatically as soon as the first 3D frame is ready. Where supported, a worker builds and renders the scene so that scrolling stays responsive. Pausing motion brings back the still image.'],
       ['When to stop drawing',
         'Dragging changes the target rotation. I request frames until the model catches up, then let it rest. A blink or a resize can request another draw. A visibility observer keeps the scene from drawing behind the rest of the portfolio as someone scrolls into the project list.',
         'To check this behaviour, I start with an empty cache, throttle the connection and inspect the network requests. I also open the page directly at the gallery to see whether the hero tries to load while I am several screens away.'],

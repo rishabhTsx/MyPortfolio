@@ -8,16 +8,51 @@ async function createView(canvas, signal, ready, lost) {
     const worker = new Worker(new URL('./render.worker.js', import.meta.url), { type: 'module' })
     signal.addEventListener('abort', () => worker.terminate(), { once: true })
     worker.onerror = lost
+    // A slow download can finish halfway down the page. Start the GPU only
+    // when the worker is available AND the computer is still on screen.
+    let started = false
+    let size
     worker.onmessage = ({ data }) => {
       if (signal.aborted) return
+      if (data === 'loaded') {
+        let frame
+        let lastScroll
+        function start() {
+          if (signal.aborted) return
+          // Don't compile shaders midway through a fling back to the hero.
+          if (!size || scrollY !== lastScroll) {
+            lastScroll = scrollY
+            frame = requestAnimationFrame(start)
+            return
+          }
+          visible.disconnect()
+          const surface = canvas.transferControlToOffscreen()
+          worker.postMessage({ surface }, [surface])
+          worker.postMessage(size)
+          worker.postMessage({ pose: [] })
+          started = true
+        }
+        const visible = new IntersectionObserver(([entry]) => {
+          cancelAnimationFrame(frame)
+          if (entry.isIntersecting) start()
+        })
+        signal.addEventListener('abort', () => {
+          cancelAnimationFrame(frame)
+          visible.disconnect()
+        }, { once: true })
+        visible.observe(canvas)
+      }
       if (data === 'ready') ready()
       if (data === 'lost') lost()
     }
-    const surface = canvas.transferControlToOffscreen()
-    worker.postMessage({ surface }, [surface])
     return {
-      resize: (width, dpr) => worker.postMessage({ width, dpr }),
-      draw: (...pose) => worker.postMessage({ pose }),
+      resize(width, dpr) {
+        size = { width, dpr }
+        if (started) worker.postMessage(size)
+      },
+      draw(...pose) {
+        if (started) worker.postMessage({ pose })
+      },
     }
   }
   const { studio } = await import('./studio')
@@ -38,6 +73,7 @@ export async function mountScene(canvas, button, signal, ready, lost) {
   let drag, spring, held = false, dragged = false
   let mode = 0, blink = false, visible = true
   let frame, lastTime, timer
+  let width, pixelRatio
 
   function render(time) {
     frame = null
@@ -68,7 +104,12 @@ export async function mountScene(canvas, button, signal, ready, lost) {
     if (visible && !document.hidden) frame ??= requestAnimationFrame(render)
   }
   function resize() {
-    view.resize(canvas.clientWidth, Math.min(devicePixelRatio, 2))
+    const next = canvas.clientWidth
+    const dpr = Math.min(devicePixelRatio, 2)
+    if (!next || (width === next && pixelRatio === dpr)) return
+    width = next
+    pixelRatio = dpr
+    view.resize(width, pixelRatio)
     requestDraw()
   }
   function reset() {

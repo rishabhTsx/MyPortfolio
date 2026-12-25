@@ -4,6 +4,9 @@ import { footerTrail } from './footerTrail'
 import { createCursor } from './cursor'
 
 gsap.registerPlugin(ScrollTrigger)
+// Ignore address bar changes while a phone is scrolling. Width and
+// orientation changes still remeasure all the scroll positions.
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 function interactiveCovers() {
   const hover = gsap.matchMedia()
@@ -47,32 +50,6 @@ function photographyIntro(signal, setCameraVisible) {
   const chapter = section.querySelector('.chapter')
   const header = document.querySelector('.site-header')
 
-  // On 3G, waiting for proximity can leave the entire first pass blank.
-  // Retain decoded images across camera mounts to avoid cache revalidation.
-  const slow = /2g|3g/.test(navigator.connection?.effectiveType)
-  const layers = []
-  let preload
-  function loadCamera() {
-    preload?.disconnect()
-    for (const layer of ['body', 'lens', 'iris', 'reflection']) {
-      const image = new Image()
-      if (slow) image.fetchPriority = 'high'
-      image.src = '/camera/' + layer + '.webp'
-      layers.push(image)
-    }
-    Promise.all(layers.map(image => image.decode())).then(() => {
-      if (!signal.aborted) track.classList.add('decoded')
-    }).catch(() => { /* Skip the flash if the camera cannot load. */ })
-  }
-  if (slow) {
-    loadCamera()
-  } else {
-    preload = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) loadCamera()
-    }, { rootMargin: '220% 0px' })
-    preload.observe(track)
-  }
-
   let mounted = false
   const sequence = gsap.timeline({
     defaults: { ease: 'none' },
@@ -101,25 +78,24 @@ function photographyIntro(signal, setCameraVisible) {
     .to(camera, { x: '-50vw', xPercent: -56, rotate: -12, scale: .9, '--focus': '40deg',
       duration: .35, ease: 'power1.in' }, .46)
     .fromTo(chapter, { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, .82)
-    // Focus the whole spread after the camera leaves. Keep the filter off
-    // the fixed camera and release the blur layer once the gallery is clear.
-    .fromTo(chapter, { filter: 'blur(12px)' },
+  // Browsers without named view timelines use the same reversible range.
+  if (!CSS.supports('(timeline-scope: --capture) and (animation-range: cover 82% cover 100%)')) {
+    sequence.fromTo(chapter, { filter: 'blur(12px)' },
       { filter: 'blur(0px)', duration: .18, ease: 'power1.inOut', clearProps: 'filter' }, .82)
+  }
 
   // Tab navigation must never land on an invisible gallery control.
   chapter.addEventListener('focusin', () => {
     if (sequence.progress() < .82) chapter.scrollIntoView({ behavior: 'instant' })
   }, { signal })
   signal.addEventListener('abort', () => {
-    preload?.disconnect()
-    layers.length = 0
-    track.classList.remove('in-frame', 'decoded')
+    track.classList.remove('in-frame')
     setCameraVisible(false)
   }, { once: true })
 }
 
 function countTotals(signal) {
-  const formatter = new Intl.NumberFormat('en-US')
+  let formatter
   const running = new Map()
   const header = document.querySelector('.site-header')
   const observer = new IntersectionObserver(entries => {
@@ -131,6 +107,7 @@ function countTotals(signal) {
         display.textContent = '0'
         continue
       }
+      formatter ??= new Intl.NumberFormat('en-US')
       const counter = { progress: 0 }
       display.textContent = '0'
       const tween = gsap.to(counter, {
@@ -198,12 +175,13 @@ export function animatePage(setCameraVisible) {
       })
     }
   }
+  // Read geometry together, before GSAP starts writing transforms.
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect()
+    if (!rect.width || rect.top >= innerHeight) observer.observe(el)
+  })
+  countTotals(listeners.signal)
   const context = gsap.context(() => {
-    photographyIntro(listeners.signal, setCameraVisible)
-    countTotals(listeners.signal)
-    reveals.forEach(el => {
-      if (!el.getClientRects().length || el.getBoundingClientRect().top >= innerHeight) observer.observe(el)
-    })
     if (window.ScrollTimeline) {
       linked.push(document.querySelector('.progress').animate(
         [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
@@ -240,6 +218,12 @@ export function animatePage(setCameraVisible) {
       parallax(frame, frame.firstElementChild, { yPercent: -depth, scale: 1.17 },
         { yPercent: depth, scale: 1.02 + depth * .02 }, .35)
     })
+  })
+
+  // Build the lower timelines ahead of the visitor, outside the hero's
+  // startup task. Deep links and restored scroll positions need them now.
+  function prepareChapters() {
+    photographyIntro(listeners.signal, setCameraVisible)
     gsap.from('footer h2 > span > span', {
       yPercent: 100, stagger: .14, ease: 'power2.out',
       scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'top 34%', scrub: .35 },
@@ -251,7 +235,10 @@ export function animatePage(setCameraVisible) {
     gsap.fromTo('.timeline-line', { scaleY: 0 }, {
       scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 60%', end: 'bottom 60%', scrub: .3 },
     })
-  })
+  }
+  let pending
+  if (scrollY > 0 || location.hash) context.add(prepareChapters)
+  else pending = setTimeout(() => context.add(prepareChapters), 0)
   // The floating navigation does not change the document height. Refreshing
   // on its close would cancel the browser's in-progress fragment navigation.
   const refresh = event => {
@@ -259,6 +246,7 @@ export function animatePage(setCameraVisible) {
   }
   document.addEventListener('toggle', refresh, true)
   return () => {
+    clearTimeout(pending)
     observer.disconnect()
     listeners.abort()
     stopCursor?.()

@@ -3,8 +3,12 @@ import CountUp from './CountUp'
 import initial from '../data/github.json'
 
 const dayMs = 86400000
-const shortMonth = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
-const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+const monthsUTC = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+function dateLabel(timestamp) {
+  const date = new Date(timestamp)
+  return monthsUTC[date.getUTCMonth()] + ' ' + date.getUTCDate() + ', ' + date.getUTCFullYear()
+}
 
 function draw({ start, counts, levels }) {
   const first = Date.parse(start)
@@ -17,7 +21,7 @@ function draw({ start, counts, levels }) {
     const y = (i + offset) % 7
     paths[levels[i]] += 'M' + x * 12 + ' ' + y * 12 + 'h10v10h-10Z'
     const date = new Date(first + i * dayMs)
-    if (date.getUTCDate() === 1 && weeks - x >= 2) months.push({ label: shortMonth.format(date), x })
+    if (date.getUTCDate() === 1 && weeks - x >= 2) months.push({ label: monthsUTC[date.getUTCMonth()], x })
   })
   return { first, offset, weeks, paths, months, total: counts.reduce((a, b) => a + b, 0) }
 }
@@ -81,8 +85,8 @@ export default function Contributions() {
       </svg>
       <div className="calendar-meta">
         <span aria-live="polite">{active ?
-          dateLabel.format(first + day * dayMs) + ' · ' + data.counts[day] + (data.counts[day] === 1 ? ' contribution' : ' contributions') :
-          dateLabel.format(first) + ' – ' + dateLabel.format(first + last * dayMs)}</span>
+          dateLabel(first + day * dayMs) + ' · ' + data.counts[day] + (data.counts[day] === 1 ? ' contribution' : ' contributions') :
+          dateLabel(first) + ' – ' + dateLabel(first + last * dayMs)}</span>
         <span className="legend" aria-hidden="true">Less{paths.map((_, i) => <i className={'activity-' + i} key={i} />)}More</span>
       </div>
     </figure>

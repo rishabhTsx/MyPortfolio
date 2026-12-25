@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { memo, Suspense, useLayoutEffect, useRef } from 'react'
 import { Spark } from './Icons'
 
 const multicolor = new Set([
@@ -33,6 +33,18 @@ const rows = [
     ['OOP', 'oop'], ['SOLID principles', 'solid'], ['Low-level design', 'design'],
   ],
 ]
+
+const StackItems = memo(function StackItems({ items }) {
+  return items.map(([name, icon]) => (
+    <li key={name} style={{ '--brand': brandColors[icon] ?? 'var(--accent)' }}>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <use href={'/stack.svg#' + icon} width="24" height="24" />
+        {multicolor.has(icon) && <use href={'/stack.svg#' + icon + '-color'} width="24" height="24" />}
+      </svg>
+      {name}<Spark />
+    </li>
+  ))
+})
 
 function StackRow({ items, reverse, paused }) {
   const windowRef = useRef(null)
@@ -112,7 +124,6 @@ function StackRow({ items, reverse, paused }) {
       animation.currentTime = (reverse ? 1 - progress : progress) * duration
       animation.updatePlaybackRate(rate)
     }
-    sync()
     const observer = new ResizeObserver(sync)
     observer.observe(list)
     viewport.addEventListener('pointerenter', slow)
@@ -136,20 +147,11 @@ function StackRow({ items, reverse, paused }) {
     }
   }, [paused, reverse])
 
-  const list = items.map(([name, icon]) => (
-    <li key={name} style={{ '--brand': brandColors[icon] ?? 'var(--accent)' }}>
-      <svg aria-hidden="true" viewBox="0 0 24 24">
-        <use href={'/stack.svg#' + icon} width="24" height="24" />
-        {multicolor.has(icon) && <use href={'/stack.svg#' + icon + '-color'} width="24" height="24" />}
-      </svg>
-      {name}<Spark />
-    </li>
-  ))
   return (
     <div className="stack-window" ref={windowRef} tabIndex={paused ? 0 : undefined}>
       <div className="stack-track">
-        <ul>{list}</ul>
-        <ul aria-hidden="true">{list}</ul>
+        <ul><Suspense fallback={null}><StackItems items={items} /></Suspense></ul>
+        <ul aria-hidden="true"><Suspense fallback={null}><StackItems items={items} /></Suspense></ul>
       </div>
     </div>
   )

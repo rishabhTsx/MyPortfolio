@@ -35,7 +35,7 @@ Use a grid contained to 1380px with approximately 7% side margins. The hero has 
 
 ## 6. Motion and interaction
 
-Use a short staggered entrance, GSAP scroll reveals, linked progress, layered parallax and pointer tilt. Move the desk and text at different rates. Pan project artwork inside stable frames to keep links easy to target. Use transform and opacity for movement. The technology strip loops at a constant speed with one accessible list. Keep native scrolling, a pause control and reduced-motion support. Render the scene on demand during gestures and changes in expression. Defer 3D until requested on slow or metered connections. The static page must remain useful before scripts arrive.
+Use a short staggered entrance, GSAP scroll reveals, linked progress, layered parallax and pointer tilt. Move the desk and text at different rates. Pan project artwork inside stable frames to keep links easy to target. Use transform and opacity for movement. The technology strip loops at a constant speed with one accessible list. Keep native scrolling, a pause control and reduced-motion support. Render the scene on demand during gestures and changes in expression. Load the visible 3D computer automatically on every connection and keep the poster in place until the first frame is ready. The static page must remain useful before scripts arrive.
 
 ## 7. Anti-patterns
 

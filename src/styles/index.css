@@ -38,6 +38,10 @@
 * { box-sizing: border-box; margin: 0; padding: 0 }
 body { min-width: 300px }
 .page { overflow-x: clip }
+.initial-layout :is(main > .chapter, .photography, footer):not([data-measured]) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 100svh;
+}
 ul, ol { list-style: none }
 svg, img, canvas { display: block; max-width: 100% }
 button, a, summary { color: inherit; -webkit-tap-highlight-color: transparent }
@@ -123,7 +127,6 @@ h1 > span { display: block; width: fit-content }
 .art:has(.model:enabled) .poster { opacity: 0 }
 .annotation { position: absolute; width: 18%; right: -2%; top: 1%; transform: rotate(5deg); animation: float 4s ease-in-out infinite }
 .rays { position: absolute; width: 7.6%; left: 16%; top: 9%; color: var(--accent); animation: flick 3.5s ease-in-out infinite }
-.load-model { position: absolute; pointer-events: auto; bottom: -18px; left: 50%; transform: translateX(-50%); min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: underline }
 .stack { border-block: 1px solid var(--line) }
 .stack-inner { display: flex; align-items: center; min-height: var(--belt); gap: 24px }
 .stack-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #222 3%, #222 96%, transparent) }

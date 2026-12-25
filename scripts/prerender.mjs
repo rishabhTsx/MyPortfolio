@@ -74,7 +74,8 @@ try {
         .flatten({ background: '#eaf0ed' }).jpeg({ quality: 86 }).toFile('dist' + social)
     }
     const markup = renderToString(createElement(isHome ? App : Reading, { path: page.path }))
-    const html = (isHome ? template : secondary)
+    const html = (isHome ? template.replace('</head>',
+      `<script>if(location.pathname==='/'&&!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate')document.documentElement.classList.add('initial-layout')</script></head>`) : secondary)
       .replace('<!--metadata-->', () => head(page, profile, social, cases))
       .replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>')
     const file = isHome ? 'dist/index.html' : 'dist' + page.path + '.html'

@@ -15,18 +15,10 @@ function Annotation() {
 export default function Computer({ active }) {
   const canvas = useRef(null)
   const control = useRef(null)
-  const [state, setState] = useState('poster')
-  const [requested, setRequested] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     if (!active) return
-    const connection = navigator.connection
-    if (!requested && (connection?.saveData || /2g|3g/.test(connection?.effectiveType) ||
-      matchMedia('(pointer: coarse)').matches)) {
-      setState('opt-in')
-      return
-    }
-
     const el = canvas.current
     const button = control.current
     const controller = new AbortController()
@@ -38,7 +30,7 @@ export default function Computer({ active }) {
       try {
         const { mountScene } = await import('../scene/interaction')
         if (signal.aborted) return
-        await mountScene(el, button, signal, () => setState('ready'), lost)
+        await mountScene(el, button, signal, () => setLoaded(true), lost)
       } catch {
         // A lost connection or unsupported GPU should leave the poster in place.
         if (!signal.aborted) lost()
@@ -55,23 +47,26 @@ export default function Computer({ active }) {
       }
     })
     observer.observe(el)
-    function lost() { controller.abort(); setState('poster') }
+    function lost() { controller.abort(); setLoaded(false) }
     el.addEventListener('webglcontextlost', lost)
     return () => {
       controller.abort()
       if (idle !== undefined) window.cancelIdleCallback(idle)
       observer.disconnect()
       el.removeEventListener('webglcontextlost', lost)
-      setState('poster')
+      setLoaded(false)
     }
-  }, [active, requested])
+  }, [active])
 
-  const ready = active && state === 'ready'
+  const ready = active && loaded
   return (
     <div className="stage">
       <div className="stage-motion">
         <div className="art">
-          <img className="poster" src="/computer.webp" loading="eager" fetchPriority="high" alt="A silver retro computer with a smiling mint-green pixel face" width="1152" height="1008" />
+          <img className="poster" src="/computer.webp" loading="eager" fetchPriority="high"
+            srcSet="/computer-800.webp 800w, /computer.webp 1152w"
+            sizes="(max-width: 767px) min(89vw, 450px), (max-width: 1100px) 48vw, min(49vw, max(540px, 79svh), 783px)"
+            alt="A silver retro computer with a smiling mint-green pixel face" width="1152" height="1008" />
           <button className="model" type="button" ref={control} disabled={!ready} aria-label="Change the computer’s expression. Drag or press the arrow keys to turn it.">
             {active && <canvas ref={canvas} aria-hidden="true" />}
           </button>
@@ -79,7 +74,6 @@ export default function Computer({ active }) {
           <svg className="rays" aria-hidden="true" viewBox="0 0 60 54" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none">
             <path d="M4 29 22 39M23 8 36 31M49 4 48 23" />
           </svg>
-          {active && state === 'opt-in' && <button className="load-model" onClick={() => { setRequested(true); setState('poster') }}>Load 3D</button>}
         </div>
       </div>
     </div>

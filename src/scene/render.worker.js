@@ -3,6 +3,8 @@ import { studio } from './studio'
 let view
 let firstFrame = true
 
+self.postMessage('loaded')
+
 self.onmessage = ({ data }) => {
   if (data.surface) {
     data.surface.addEventListener('webglcontextlost', () => self.postMessage('lost'))

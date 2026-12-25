@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, Suspense, useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Stack from './components/Stack'
 import Hero from './sections/Hero'
@@ -10,6 +10,18 @@ import Photography from './sections/Photography'
 import Certificates from './sections/Certificates'
 import Footer from './components/Footer'
 import { homeSection } from './homeRoute'
+
+// Hydrate static sections in smaller tasks, but keep both sets of counters
+// in the initial commit so scroll observers never edit unhydrated text.
+const Chapters = memo(function Chapters() {
+  return (
+    <>
+      <Suspense fallback={null}><FeaturedWork /></Suspense>
+      <Journey />
+      <Suspense fallback={null}><About /></Suspense>
+    </>
+  )
+})
 
 export default function App() {
   const [paused, setPaused] = useState(null)
@@ -48,12 +60,10 @@ export default function App() {
       <main>
         <Hero active={paused === false} />
         <Stack paused={paused} toggle={() => setPaused(!paused)} />
-        <FeaturedWork />
-        <Journey />
-        <About />
-        <Photography cameraRef={camera} />
+        <Chapters />
+        <Photography cameraRef={camera} active={paused === false} />
         <Fitness />
-        <Certificates />
+        <Suspense fallback={null}><Certificates /></Suspense>
       </main>
       <Footer />
     </div>

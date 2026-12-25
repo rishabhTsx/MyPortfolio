@@ -23,7 +23,7 @@ function Print({ photo, wide }) {
   )
 }
 
-export default function Photography({ cameraRef }) {
+export default function Photography({ cameraRef, active }) {
   const [viewer, setViewer] = useState(null)
 
   function open(event, index) {
@@ -34,7 +34,7 @@ export default function Photography({ cameraRef }) {
 
   return (
     <section id="photography" className="photography" aria-labelledby="photography-title">
-      <Camera ref={cameraRef} />
+      <Camera ref={cameraRef} active={active} />
       <div className="wrap chapter">
         <div className="photo-intro">
           <p className="kicker mono">04 / Behind the lens</p>

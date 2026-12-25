@@ -21,6 +21,29 @@
   visibility: hidden;
 }
 .capture.in-frame.decoded { visibility: visible }
+/* The chapter is still below the header during focus. Limit the filtered
+   surface to one screen plus a blur margin, even on a tall mobile grid. */
+.capture.in-frame + .chapter {
+  clip-path: inset(-36px -36px calc(100% - 105vh) -36px);
+}
+/* Match the camera's start (38% down the viewport) and end (header edge).
+   The browser samples focus on the compositor, even as images decode. */
+@keyframes develop-print {
+  from { filter: blur(12px) }
+  to { filter: blur(0) }
+}
+@supports (timeline-scope: --capture) and (animation-range: cover 82% cover 100%) {
+  [data-motion="playing"] .photography { timeline-scope: --capture }
+  [data-motion="playing"] .capture {
+    view-timeline-name: --capture;
+    view-timeline-inset: var(--bar) 62%;
+  }
+  [data-motion="playing"] .capture + .chapter {
+    animation: develop-print auto cubic-bezier(.455,.03,.515,.955) backwards;
+    animation-timeline: --capture;
+    animation-range: cover 82% cover 100%;
+  }
+}
 .capture:has(.camera) + .chapter { pointer-events: none }
 .snapshot {
   position: fixed;
