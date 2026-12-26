@@ -1,3 +1,5 @@
+import { easeUiPackage } from './projects'
+
 export const studies = {
   'loom-and-legacy': {
     title: 'Loom & Legacy — React and Express Store',
@@ -18,7 +20,7 @@ export const studies = {
   },
   'ease-ui': {
     title: 'Ease UI — React Component Library',
-    description: 'Explore Ease UI, a React component library by Rishabh Tripathi with TypeScript declarations, precompiled Tailwind CSS, GSAP motion and an npm build.',
+    description: `Explore Ease UI, a React component library published as ${easeUiPackage} on npm, with TypeScript declarations, precompiled Tailwind CSS and GSAP motion.`,
     sections: [
       ['What does a component library need to ship?',
         'A button can look right on a demo page and still be difficult to use in another application. The demo already has the right styles, the right imports and a working build. Someone installing the package starts with none of those assumptions.',
@@ -30,7 +32,7 @@ export const studies = {
         'The Vite demonstration site and the npm library have separate build configurations. The site shows examples and interactions. The library ships components and precompiled CSS. That keeps the consumer from having to scan the library source to produce the same utility styles.',
         'Shipping CSS means an application has another stylesheet to include. The benefit is predictable styling across projects with different build tools. GSAP handles entrance and hover effects on supported components. A useful review step is to try those components alongside the consuming application’s own transitions.'],
       ['What I published',
-        'The package is available on npm as @draxter/easeui. The demo gives developers a place to see the components before installing them. I treat the published package as the real test of the library. A clean project importing the release can expose missing styles or declarations that are easy to miss when everything shares a source directory.'],
+        `The package is available on npm as ${easeUiPackage}. The demo gives developers a place to see the components before installing them. I treat the published package as the real test of the library. A clean project importing the release can expose missing styles or declarations that are easy to miss when everything shares a source directory.`],
     ],
   },
   focusx: {

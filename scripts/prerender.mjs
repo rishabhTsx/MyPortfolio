@@ -68,7 +68,8 @@ try {
     const project = page.path.startsWith('/projects/') && page.project
     const social = project ? '/social/' + project.slug + '.jpg' : portrait
     if (project) {
-      const src = project.banner ? 'public/projects/' + project.banner + '-1280.webp' :
+      const src = project.video ? 'public' + project.video.poster :
+        project.banner ? 'public/projects/' + project.banner + '-1280.webp' :
         'public/images/' + project.image + '.webp'
       await sharp(src).resize(1200, 630, { fit: 'contain', background: '#17211f' })
         .flatten({ background: '#eaf0ed' }).jpeg({ quality: 86 }).toFile('dist' + social)

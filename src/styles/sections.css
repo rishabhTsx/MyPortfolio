@@ -12,9 +12,10 @@ h3 { font-size: clamp(25px, 2.4vw, 39px); letter-spacing: -.052em; line-height: 
 .cover img { width: 92%; height: auto; border-radius: 6px; box-shadow: 0 9px 28px #18272126 }
 .cover:hover .artwork-depth > * { transform: scale(1.045) }
 .cover.banner { aspect-ratio: 16 / 9 }
-.banner picture { display: block; width: 100% }
+.banner picture, .banner video { display: block; width: 100% }
+.banner video { aspect-ratio: 16 / 9 }
 .banner img { width: 100%; border-radius: 0; box-shadow: none }
-.banner:hover .artwork-depth picture { transform: scale(1.02) }
+.banner:hover .artwork-depth > * { transform: scale(1.02) }
 .project-heading h3 a:hover, .bio p a:hover { color: var(--accent-deep) }
 .project-heading { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 10px; gap: 12px }
 .project-links, .project-links a { display: flex; align-items: center }

@@ -13,10 +13,10 @@ import { homeSection } from './homeRoute'
 
 // Hydrate static sections in smaller tasks, but keep both sets of counters
 // in the initial commit so scroll observers never edit unhydrated text.
-const Chapters = memo(function Chapters() {
+const Chapters = memo(function Chapters({ active }) {
   return (
     <>
-      <Suspense fallback={null}><FeaturedWork /></Suspense>
+      <Suspense fallback={null}><FeaturedWork active={active} /></Suspense>
       <Journey />
       <Suspense fallback={null}><About /></Suspense>
     </>
@@ -60,7 +60,7 @@ export default function App() {
       <main>
         <Hero active={paused === false} />
         <Stack paused={paused} toggle={() => setPaused(!paused)} />
-        <Chapters />
+        <Chapters active={paused === false} />
         <Photography cameraRef={camera} active={paused === false} />
         <Fitness />
         <Suspense fallback={null}><Certificates /></Suspense>

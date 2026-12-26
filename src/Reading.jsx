@@ -1,6 +1,6 @@
 import { pages, notes, index } from './data/writing'
 import { profile } from './data/profile'
-import { Arrow } from './components/Icons'
+import { Arrow, Npm } from './components/Icons'
 import NotFound, { NotFoundHead } from './NotFound'
 
 function NoteLinks() {
@@ -37,10 +37,16 @@ export default function Reading({ path }) {
           {project && <>
             <p className="lead">{project.description}</p>
             <p className="stack-copy">{project.stack.join(' · ')}</p>
-            <img className="reading-cover" width={project.banner ? 1280 : 1365} height={project.banner ? 720 : 597}
-              src={project.banner ? '/projects/' + project.banner + '-1280.webp' : '/images/' + project.image + '.webp'}
-              alt={project.alt} />
+            {project.video ? (
+              <video className="reading-cover" controls playsInline preload="none" aria-label={project.alt}
+                src={project.video.src} poster={project.video.poster} width="1280" height="720" />
+            ) : (
+              <img className="reading-cover" width={project.banner ? 1280 : 1365} height={project.banner ? 720 : 597}
+                src={project.banner ? '/projects/' + project.banner + '-1280.webp' : '/images/' + project.image + '.webp'}
+                alt={project.alt} />
+            )}
             <nav aria-label="Project links">
+              {project.npm && <a className="inline" href={project.npm}><Npm /> Package on npm <Arrow /></a>}
               <a className="inline" href={project.live}>Live project <Arrow /></a>
               <a className="inline" href={profile.github + '/' + project.repo}>Source on GitHub <Arrow /></a>
             </nav>

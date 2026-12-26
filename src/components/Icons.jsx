@@ -17,6 +17,14 @@ export function Arrow({ direction = 'up-right' }) {
   )
 }
 
+export function Npm() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" color="#cb3837">
+      <use href="/stack.svg#npm" width="24" height="24" />
+    </svg>
+  )
+}
+
 export function GitHub() {
   return (
     <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">

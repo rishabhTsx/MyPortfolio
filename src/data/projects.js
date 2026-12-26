@@ -1,4 +1,19 @@
+import media from './media-manifest.json'
+
+export const easeUiPackage = '@rishabhtsx/easeui'
+
 export const projects = [
+  {
+    name: 'Ease UI',
+    slug: 'ease-ui',
+    alt: 'Ease UI launch video showing React button variants, form inputs and animated cards',
+    description: `I published Ease UI as ${easeUiPackage} on npm. The library pairs reusable React components with precompiled styles and TypeScript hints for each prop.`,
+    stack: ['React', 'TypeScript', 'Vite', 'npm'],
+    repo: 'Ease-UI-Library-t13',
+    npm: 'https://www.npmjs.com/package/' + easeUiPackage,
+    live: 'https://task13-cohort-3-0.vercel.app/',
+    video: media['videos/EaseUI-Launch.mp4'],
+  },
   {
     name: 'Loom & Legacy',
     slug: 'loom-and-legacy',
@@ -8,16 +23,6 @@ export const projects = [
     repo: 'Loom-Legacy-t15',
     live: 'https://loom-legacy-fe.onrender.com/',
     banner: 'loom',
-  },
-  {
-    name: 'Ease UI',
-    slug: 'ease-ui',
-    alt: 'Ease UI React component tiles, slider and toggle in indigo and teal',
-    description: 'I packaged reusable React components for npm, with TypeScript declarations so developers can see the available props as they type.',
-    stack: ['React', 'TypeScript', 'Vite', 'npm'],
-    repo: 'Ease-UI-Library-t13',
-    live: 'https://task13-cohort-3-0.vercel.app/',
-    banner: 'ease',
   },
   {
     name: 'FocusX',
