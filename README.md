@@ -1,6 +1,6 @@
 # Rishabh Tripathi — portfolio
 
-A static-first React portfolio built with Vite, GSAP, ScrollTrigger and Three.js. The site includes eight projects, a career timeline, interests, photography and fifteen credentials. [Design guide](DESIGN.md)
+A static-first React portfolio built with Vite, GSAP, ScrollTrigger and Three.js. The site includes nine projects, a career timeline, interests, photography and fifteen credentials. [Design guide](DESIGN.md)
 
 ## Local development
 

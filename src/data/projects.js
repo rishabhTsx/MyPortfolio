@@ -4,6 +4,16 @@ export const easeUiPackage = '@rishabhtsx/easeui'
 
 export const projects = [
   {
+    name: 'Downbot',
+    slug: 'downbot',
+    alt: 'Downbot launch video showing a conversation about the Taj Mahal beside an illustration of the monument',
+    description: 'A full-stack AI chat application that streams responses, searches the web with Tavily, remembers user preferences and saves conversations across sessions.',
+    stack: ['React', 'Redux Toolkit', 'Express', 'MongoDB', 'LangChain', 'Cohere', 'Tavily', 'MCP'],
+    repo: 'Downbot',
+    live: 'https://downbot-iota.vercel.app/',
+    video: media['videos/Downbot.mp4'],
+  },
+  {
     name: 'Ease UI',
     slug: 'ease-ui',
     alt: 'Ease UI launch video showing React button variants, form inputs and animated cards',

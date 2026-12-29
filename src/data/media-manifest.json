@@ -2,5 +2,9 @@
   "videos/EaseUI-Launch.mp4": {
     "src": "/media/videos/3d62d7f442ca27dbf8ad387a.mp4",
     "poster": "/media/videos/3d62d7f442ca27dbf8ad387a.webp"
+  },
+  "videos/Downbot.mp4": {
+    "src": "/media/videos/f47792c20ea33977225dd111.mp4",
+    "poster": "/media/videos/f47792c20ea33977225dd111.webp"
   }
 }

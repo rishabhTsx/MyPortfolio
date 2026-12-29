@@ -1,6 +1,24 @@
 import { easeUiPackage } from './projects'
 
 export const studies = {
+  downbot: {
+    title: 'Downbot - Streaming AI Chat with Memory',
+    description: 'Explore how Rishabh Tripathi built Downbot with React, Express, MongoDB and LangChain for streaming AI responses, Tavily web search and persistent memory.',
+    sections: [
+      ['Making AI responses feel immediate',
+        'An AI chat interface has to do more than send a question and display a final answer. When a response takes time to generate, a blank screen leaves the user wondering whether anything is happening. I built Downbot to make that interaction responsive while keeping previous conversations available.',
+        'The Express backend streams model output through Server-Sent Events (SSE). The React client reads the response body with the Fetch API, buffers incomplete events and dispatches incoming text to Redux Toolkit. The answer appears progressively in a message thread that supports GitHub-flavored Markdown, including code blocks and tables.'],
+      ['An agent that can search the web',
+        'I use LangChain to create an agent backed by Cohere through its OpenAI-compatible API. The agent can call tools exposed by Tavily through the Model Context Protocol (MCP) to look up information when a question needs external context. Keeping model and tool calls on the backend avoids sending service credentials to the browser.',
+        'The first message in a new chat also triggers a separate title-generation model through Groq. Structured output limits the result to a concise title that helps users identify saved conversations in the sidebar.'],
+      ['Conversation history versus persistent memory',
+        'MongoDB holds conversations, individual messages and a separate user-context record. When a user sends a message in an existing conversation, Downbot loads the stored messages and provides them to the agent alongside the new input. The backend checks that the conversation belongs to the signed-in user before retrieving its messages.',
+        'Long-term context serves a different purpose from chat history. Two LangChain tools let the agent retrieve or update information associated with the current user, such as a lasting preference. The authenticated user ID is supplied by the backend rather than selected by the model. That makes it possible for useful context to carry across separate chats.'],
+      ['Building an authenticated full-stack workflow',
+        'The frontend separates each feature into API, state, hooks and UI layers. Authentication uses access JWTs and rotating refresh tokens stored in HTTP-only cookies. Conversation requests use the authenticated session, with a refresh and retry when the access token expires.',
+        'The main engineering challenge was connecting the stream, saved records and session lifecycle. A useful way to evaluate the project is to start a chat, watch the reply arrive, reload the page and reopen the conversation. I would also test interrupted streams and failed tool requests to assess how reliably the application recovers when a generation does not finish.'],
+    ],
+  },
   'loom-and-legacy': {
     title: 'Loom & Legacy — React and Express Store',
     description: 'How Rishabh Tripathi built a React and Express store with guest carts, product management, checkout and sign-in using rotating refresh tokens.',
